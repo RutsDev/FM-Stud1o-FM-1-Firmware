@@ -14,5 +14,5 @@ jobs:
       id-token: write
       attestations: write
     with:
-      build: ./build.sh --release "${GITHUB_REF_NAME#v}"
+      build: git submodule update --init --recursive && ./build.sh --release "${GITHUB_REF_NAME#v}"
       packages: build/*.fwsc
